@@ -1,0 +1,130 @@
+"use client";
+
+import { motion, useReducedMotion } from "framer-motion";
+import { ChevronDown, Headset, ShieldCheck, Wallet } from "lucide-react";
+import VideoBackground from "./VideoBackground";
+import { Button } from "./ui";
+import { site } from "@/lib/data";
+import { useEffect, useState } from "react";
+
+const headline = "Empowering Your Business With Innovative Tech Solutions";
+
+const badges = [
+  { icon: Headset, title: "24/7 Support", desc: "Round-the-clock service, anytime you need it" },
+  { icon: ShieldCheck, title: "Professional Delivery", desc: "Design → Implementation → Support" },
+  { icon: Wallet, title: "Affordable Pricing", desc: "Scalable solutions built for SMEs" },
+];
+
+export default function Hero() {
+  const shouldReduceMotion = useReducedMotion();
+  const [isSlowConnection, setIsSlowConnection] = useState(false);
+
+  useEffect(() => {
+    if (typeof navigator !== "undefined" && "connection" in navigator) {
+      const conn = (navigator as any).connection;
+      if (conn?.effectiveType === "slow-2g" || conn?.effectiveType === "2g") {
+        setIsSlowConnection(true);
+      }
+    }
+  }, []);
+
+  // Disable animations for accessibility or slow connections
+  const disableAnimations = shouldReduceMotion || isSlowConnection;
+  
+  const words = headline.split(" ");
+
+  return (
+    <section className="relative flex min-h-screen items-center overflow-hidden bg-navy-950 text-white">
+      <VideoBackground
+        src="/video/hero-network.mp4"
+        poster="/video/hero-network-poster.jpg"
+        overlayClassName="absolute inset-0"
+        className=""
+      />
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(180deg, rgba(6,15,34,.78) 0%, rgba(6,15,34,.55) 40%, rgba(6,15,34,.94) 100%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-40">
+        <motion.span
+          initial={disableAnimations ? false : { opacity: 0, y: 16 }}
+          animate={disableAnimations ? false : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="mb-6 inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.14em]"
+        >
+          ⚡ Infrastructure Solutions Partner
+        </motion.span>
+
+        <h1 className="max-w-3xl text-balance font-heading text-4xl font-extrabold leading-[1.1] sm:text-5xl lg:text-6xl">
+          {words.map((word, i) => (
+            <motion.span
+              key={i}
+              initial={disableAnimations ? false : { opacity: 0, y: 30 }}
+              animate={disableAnimations ? false : { opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 + i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="mr-3 inline-block"
+            >
+              {word}
+            </motion.span>
+          ))}
+        </h1>
+
+        <motion.p
+          initial={disableAnimations ? false : { opacity: 0, y: 16 }}
+          animate={disableAnimations ? false : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="mt-6 max-w-xl text-lg text-invert-muted"
+        >
+          SkyBell is Sri Lanka&apos;s trusted technology partner — delivering secure connectivity, smart security,
+          custom software and AI-powered solutions for SMEs, hospitality and commercial clients across the island.
+        </motion.p>
+
+        <motion.div
+          initial={disableAnimations ? false : { opacity: 0, y: 16 }}
+          animate={disableAnimations ? false : { opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.85 }}
+          className="mb-16 mt-9 flex flex-wrap gap-4"
+        >
+          <Button href={site.whatsapp} external icon="MessageCircle" iconPosition="left">
+            Get a Free Quote
+          </Button>
+          <Button href="/services" variant="outline-light" icon="ArrowRight">
+            Explore Our Services
+          </Button>
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 1 }}
+          className="flex flex-wrap gap-3.5"
+        >
+          {badges.map((b) => (
+            <div
+              key={b.title}
+              className="flex min-w-[220px] items-center gap-3 rounded-2xl border border-white/10 bg-white/5 px-5 py-3.5 backdrop-blur-sm"
+            >
+              <b.icon className="h-5 w-5 shrink-0 text-orange-500" />
+              <span>
+                <span className="block text-sm font-semibold text-white">{b.title}</span>
+                <span className="block text-xs text-invert-muted">{b.desc}</span>
+              </span>
+            </div>
+          ))}
+        </motion.div>
+      </div>
+
+      <motion.span
+        animate={{ y: [0, 8, 0] }}
+        transition={{ duration: 2.2, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute bottom-7 left-1/2 z-10 -translate-x-1/2 text-invert-muted"
+      >
+        <ChevronDown className="h-6 w-6" />
+      </motion.span>
+    </section>
+  );
+}
