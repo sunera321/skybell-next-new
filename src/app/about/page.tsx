@@ -64,7 +64,7 @@ export default function AboutPage() {
 
           <Reveal delay={0.1}>
             <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-2xl shadow-navy-900/20">
-              <VideoBackground src="/video/Support.mp4" poster="/video/Support.mp4" />
+              <VideoBackground src="/video/Support.mp4" poster="/video/Support-poster.jpg" />
               <div className="absolute bottom-5 left-5 flex max-w-72 items-center gap-3 rounded-2xl bg-navy-950/80 px-5 py-3.5 text-sm text-white backdrop-blur-sm">
                 <ShieldCheck className="h-6 w-6 shrink-0 text-orange-500" />
             
@@ -137,7 +137,7 @@ export default function AboutPage() {
           </Reveal>
            <Reveal delay={0.1}>
             <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-2xl shadow-navy-900/20">
-              <VideoBackground src="/video/Sl_map.mp4" poster="/video/Sl_map.mp4" />
+              <VideoBackground src="/video/Sl_map.mp4" poster="/video/Sl_map-poster.jpg" />
               <div className="absolute bottom-5 left-5 flex max-w-72 items-center gap-3 rounded-2xl bg-navy-950/80 px-5 py-3.5 text-sm text-white backdrop-blur-sm">
                 <ShieldCheck className="h-6 w-6 shrink-0 text-orange-500" />
                

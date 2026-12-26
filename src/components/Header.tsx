@@ -23,8 +23,13 @@ export default function Header({ solid = false }: { solid?: boolean }) {
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    if (open) window.addEventListener("keydown", onKey);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -34,7 +39,7 @@ export default function Header({ solid = false }: { solid?: boolean }) {
     <>
     <header
       className={clsx(
-        "fixed inset-x-0 top-0 z-50 transition-all duration-300",
+        "fixed inset-x-0 top-0 z-[60] transition-all duration-300",
         isSolid ? "bg-navy-900/95 backdrop-blur-md py-3 shadow-lg shadow-black/20" : "py-5"
       )}
     >
@@ -109,6 +114,9 @@ export default function Header({ solid = false }: { solid?: boolean }) {
               className="fixed inset-0 z-40 bg-navy-950/60 lg:hidden"
             />
             <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label="Site menu"
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}

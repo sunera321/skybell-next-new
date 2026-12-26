@@ -20,17 +20,14 @@ export default function VideoBackground({
     const video = videoRef.current;
     if (!video) return;
 
+    // Respect "reduce motion" and data-saver: keep the still poster image only
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (prefersReduced) return;
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (prefersReduced || saveData) return;
 
-    // Use Intersection Observer with better performance settings
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          // Preload video on first intersection
-          if (video.readyState === 0) {
-            video.preload = "auto";
-          }
           video.play().catch(() => {});
         } else {
           video.pause();
@@ -49,7 +46,8 @@ export default function VideoBackground({
         muted
         loop
         playsInline
-        autoPlay
+        preload="none"
+        aria-hidden="true"
         poster={poster}
         className="h-full w-full object-cover"
       >

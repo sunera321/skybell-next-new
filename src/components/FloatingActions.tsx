@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { site } from "@/lib/data";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 export default function FloatingActions() {
   const [show, setShow] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setShow(window.scrollY > 500);
@@ -35,10 +36,10 @@ export default function FloatingActions() {
       <motion.a
         href={site.whatsapp}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer"
         aria-label="Chat on WhatsApp"
-        animate={{ scale: [1, 1.06, 1] }}
-        transition={{ duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
+        animate={reduceMotion ? undefined : { scale: [1, 1.06, 1] }}
+        transition={reduceMotion ? undefined : { duration: 2.6, repeat: Infinity, ease: "easeInOut" }}
         className="flex h-15 w-15 items-center justify-center rounded-full bg-[#25d366] text-white shadow-xl shadow-green-500/40"
       >
         <WhatsAppIcon className="h-7 w-7" />

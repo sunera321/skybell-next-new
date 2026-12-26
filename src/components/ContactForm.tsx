@@ -2,22 +2,25 @@
 
 import { useState, type FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Mail } from "lucide-react";
 import { site } from "@/lib/data";
 import WhatsAppIcon from "./WhatsAppIcon";
 
 const services = [
-  "Networking Solutions",
+  "Managed WiFi Solutions",
+  "Networking & Structured Cabling",
   "CCTV & Security",
   "PABX & Telecom",
   "Smart Home Automation",
   "Cloud & IT Solutions",
-  "Solar Systems",
+  "Custom Software & Apps",
+  "AI & Automation",
+  "Solar & Power Solutions",
   "Other",
 ];
 
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [sent, setSent] = useState<"whatsapp" | "email" | null>(null);
 
   function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,15 +30,22 @@ export default function ContactForm() {
     const phone = data.get("phone") as string;
     const service = data.get("service") as string;
     const message = data.get("message") as string;
+    const channel =
+      (e.nativeEvent as SubmitEvent).submitter?.getAttribute("value") === "email" ? "email" : "whatsapp";
 
     const text = `Hello SkyBell, my name is ${name}.${
       service ? ` I am interested in: ${service}.` : ""
     }${message ? ` ${message}` : ""}${phone ? ` You can reach me on ${phone}.` : ""}`;
 
-    window.open(`${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
-    setSent(true);
+    if (channel === "email") {
+      const subject = `Quote request${service ? ` – ${service}` : ""} (${name})`;
+      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    } else {
+      window.open(`${site.whatsapp}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+    setSent(channel);
     form.reset();
-    setTimeout(() => setSent(false), 4000);
+    setTimeout(() => setSent(null), 4000);
   }
 
   const inputCls =
@@ -71,16 +81,27 @@ export default function ContactForm() {
           <textarea id="message" name="message" rows={4} placeholder="Tell us a little about your requirement..." className={inputCls} />
         </div>
 
-        <button
-          type="submit"
-          className="flex w-full items-center justify-center gap-2 rounded-full grad-brand px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-transform hover:-translate-y-0.5"
-        >
-          <WhatsAppIcon className="h-4 w-4" />
-          Send via WhatsApp
-        </button>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1.4fr_1fr]">
+          <button
+            type="submit"
+            value="whatsapp"
+            className="flex w-full items-center justify-center gap-2 rounded-full grad-brand px-6 py-4 text-sm font-semibold text-white shadow-lg shadow-red-500/25 transition-transform hover:-translate-y-0.5"
+          >
+            <WhatsAppIcon className="h-4 w-4" />
+            Send via WhatsApp
+          </button>
+          <button
+            type="submit"
+            value="email"
+            className="flex w-full items-center justify-center gap-2 rounded-full border-2 border-grey-300 px-6 py-4 text-sm font-semibold text-navy-900 transition-colors hover:border-navy-900 hover:bg-navy-900 hover:text-white"
+          >
+            <Mail className="h-4 w-4" />
+            Send by Email
+          </button>
+        </div>
 
         <p className="text-xs text-ink-muted">
-          This form opens WhatsApp with your message pre-filled — you can also email us directly at{" "}
+          Your message is pre-filled in WhatsApp or your email app — or write to us directly at{" "}
           <a href={`mailto:${site.email}`} className="font-semibold text-blue-600">{site.email}</a>.
         </p>
       </form>
@@ -94,7 +115,7 @@ export default function ContactForm() {
             className="absolute inset-x-6 bottom-6 flex items-center gap-2 rounded-xl bg-green-500/10 px-4 py-3 text-sm font-medium text-green-700"
           >
             <CheckCircle2 className="h-4 w-4" />
-            Opening WhatsApp with your message...
+            {sent === "email" ? "Opening your email app..." : "Opening WhatsApp with your message..."}
           </motion.div>
         )}
       </AnimatePresence>

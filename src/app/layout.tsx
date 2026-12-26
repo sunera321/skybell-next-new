@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { site } from "@/lib/data";
 import { Inter, Poppins } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -39,12 +40,6 @@ export const metadata: Metadata = {
     "mobile app development Sri Lanka",
     "IT consulting Sri Lanka",
   ],
-  viewport: {
-    width: "device-width",
-    initialScale: 1,
-    maximumScale: 5,
-    userScalable: true,
-  },
   openGraph: {
     title: "SkyBell (Pvt) Ltd | IT, Networking, Software & AI Solutions in Sri Lanka",
     description:
@@ -56,6 +51,40 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  themeColor: "#0a1730",
+};
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "SkyBell (Pvt) Ltd",
+  url: "https://skybell.lk",
+  logo: "https://skybell.lk/images/logo.png",
+  image: "https://skybell.lk/opengraph-image.jpg",
+  description:
+    "IT, managed WiFi, networking, CCTV & security, PABX, structured cabling, software and AI solutions across Sri Lanka.",
+  telephone: "+94711211217",
+  email: site.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "No 70. 12.B, YMBA Building",
+    addressLocality: "Colombo 08",
+    addressCountry: "LK",
+  },
+  areaServed: "LK",
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    opens: "09:00",
+    closes: "18:00",
+  },
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -64,6 +93,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
         <Header />
         {children}
         <Footer />
