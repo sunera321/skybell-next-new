@@ -1,7 +1,7 @@
 export const site = {
   name: "SkyBell",
   legalName: "SKYBELL (PVT) LTD",
-  tagline: "Trusted & Excellence",
+  tagline: "Empowering Digital Infrastructure",
   phone: "+94 71 121 1217",
   phoneHref: "tel:+94711211217",
   whatsapp: "https://wa.me/94711211217",
