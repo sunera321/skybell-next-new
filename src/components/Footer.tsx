@@ -24,7 +24,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="mt-5 max-w-xs text-sm">
-              Sri Lanka&apos;s trusted IT, Networking &amp; ELV solutions partner — delivering reliable, scalable
+              Sri Lanka&apos;s trusted IT, Manage WiFi Solution, Networking &amp; ELV solutions partner — delivering reliable, scalable
               infrastructure for SMEs and enterprise clients island-wide.
             </p>
             <div className="mt-6 flex gap-2.5">

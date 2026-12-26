@@ -7,7 +7,7 @@ export const site = {
   whatsapp: "https://wa.me/94711211217",
   whatsappNumber: "94711211217",
   email: "info@skybell.lk",
-  address: "126/B/5/12, YMBA Building, Colombo 01, Sri Lanka",
+  address: "Skybell Pvt Ltd, No 70. 12.B, YMBA Building, Colombo 08, Sri Lanka",
   hours: "Mon – Sat: 9:00 AM – 6:00 PM",
 };
 

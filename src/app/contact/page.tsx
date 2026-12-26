@@ -70,7 +70,7 @@ export default function ContactPage() {
             <ContactForm />
             <div className="mt-8 overflow-hidden rounded-3xl border border-grey-200 shadow-sm">
               <iframe
-                src="https://www.google.com/maps?q=YMBA%20Building%2C%20Colombo%2001%2C%20Sri%20Lanka&output=embed"
+                src="https://www.google.com/maps?q=YMBA%20Building%2C%20Colombo%2008%2C%20Sri%20Lanka&output=embed"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="SkyBell office location map"
