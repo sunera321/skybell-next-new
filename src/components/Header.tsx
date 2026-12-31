@@ -44,16 +44,14 @@ export default function Header({ solid = false }: { solid?: boolean }) {
       )}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6">
-        <Link href="/" className="flex items-center gap-3">
-          <Image src="/images/logo.png" alt="SkyBell (Pvt) Ltd logo" width={42} height={42} priority className="h-10 w-auto" />
-          <span className="flex flex-col leading-none">
-            <span className="font-heading text-xl font-extrabold text-white">
-              Sky<span className="text-orange-500">Bell</span>
-            </span>
-            <span className="mt-0.5 text-[10px] uppercase tracking-[0.22em] text-invert-muted">
-              {site.tagline}
-            </span>
-          </span>
+        <Link href="/" className="flex shrink-0 items-center">
+          <Image
+            src="/images/logo-light.png"
+            alt="SkyBell (Pvt) Ltd – Empowering Digital Infrastructure"
+            width={800}
+            height={354} priority
+            className="h-14 w-auto lg:h-16"
+          />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">

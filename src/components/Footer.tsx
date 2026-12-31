@@ -12,16 +12,14 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl px-6">
         <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Link href="/" className="flex items-center gap-3">
-              <Image src="/images/logo.png" alt="SkyBell logo" width={40} height={40} className="h-10 w-auto" />
-              <span className="flex flex-col leading-none">
-                <span className="font-heading text-xl font-extrabold text-white">
-                  Sky<span className="text-orange-500">Bell</span>
-                </span>
-                <span className="mt-0.5 text-[10px] uppercase tracking-[0.22em] text-invert-muted">
-                  {site.tagline}
-                </span>
-              </span>
+            <Link href="/" className="flex shrink-0 items-center">
+          <Image
+            src="/images/logo-light.png"
+            alt="SkyBell (Pvt) Ltd – Empowering Digital Infrastructure"
+            width={800}
+            height={354}
+            className="h-20 w-auto"
+          />
             </Link>
             <p className="mt-5 max-w-xs text-sm">
               Sri Lanka&apos;s trusted IT, Manage WiFi Solution, Networking &amp; ELV solutions partner — delivering reliable, scalable

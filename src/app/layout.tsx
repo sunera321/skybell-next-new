@@ -5,6 +5,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FloatingActions from "@/components/FloatingActions";
+import NewYearGreeting from "@/components/NewYearGreeting";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -64,7 +65,7 @@ const jsonLd = {
   "@type": "LocalBusiness",
   name: "SkyBell (Pvt) Ltd",
   url: "https://skybell.lk",
-  logo: "https://skybell.lk/images/logo.png",
+  logo: "https://skybell.lk/images/logo-full.png",
   image: "https://skybell.lk/opengraph-image.jpg",
   description:
     "IT, managed WiFi, networking, CCTV & security, PABX, structured cabling, software and AI solutions across Sri Lanka.",
@@ -101,6 +102,7 @@ export default function RootLayout({
         {children}
         <Footer />
         <FloatingActions />
+        <NewYearGreeting />
       </body>
     </html>
   );
