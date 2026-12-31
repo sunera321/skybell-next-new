@@ -1,11 +1,16 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { ChevronDown, Headset, ShieldCheck, Wallet } from "lucide-react";
+import { ChevronDown, Headset, ShieldCheck, Sparkles, Wallet } from "lucide-react";
 import VideoBackground from "./VideoBackground";
 import { Button } from "./ui";
 import { site } from "@/lib/data";
 import { useEffect, useState } from "react";
+
+// Big New Year greeting shows in the hero until this date.
+// Note: the home page is pre-built, so the switch back happens on the next deploy after this date.
+const GREETING_UNTIL = new Date("2027-02-01T00:00:00+05:30");
+const showGreeting = new Date() < GREETING_UNTIL;
 
 const headline = "Empowering Your Business With Innovative Tech Solutions";
 
@@ -49,7 +54,9 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pb-24 pt-40">
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 px-6 pb-24 pt-32 sm:pt-40 lg:grid-cols-[minmax(0,1fr)_auto]">
+        {showGreeting && <NewYearBlock disableAnimations={disableAnimations} />}
+        <div className="lg:order-first">
         <motion.span
           initial={disableAnimations ? false : { opacity: 0, y: 16 }}
           animate={disableAnimations ? false : { opacity: 1, y: 0 }}
@@ -116,6 +123,7 @@ export default function Hero() {
             </div>
           ))}
         </motion.div>
+        </div>
       </div>
 
       <motion.span
@@ -126,5 +134,58 @@ export default function Hero() {
         <ChevronDown className="h-6 w-6" />
       </motion.span>
     </section>
+  );
+}
+
+// Brand-colour sparkles at fixed positions around the year.
+const sparkles = [
+  { top: "4%", left: "8%", size: 10, color: "#f5a524", delay: 0 },
+  { top: "-6%", left: "84%", size: 14, color: "#54b648", delay: 0.5 },
+  { top: "62%", left: "2%", size: 8, color: "#2a9fd8", delay: 0.9 },
+  { top: "78%", left: "88%", size: 11, color: "#ed1c24", delay: 0.3 },
+  { top: "36%", left: "98%", size: 6, color: "#ffffff", delay: 1.2 },
+  { top: "-2%", left: "60%", size: 7, color: "#ffffff", delay: 0.7 },
+];
+
+function NewYearBlock({ disableAnimations }: { disableAnimations: boolean }) {
+  return (
+    <motion.div
+      initial={disableAnimations ? false : { opacity: 0, scale: 0.92 }}
+      animate={disableAnimations ? false : { opacity: 1, scale: 1 }}
+      transition={{ duration: 0.9, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="relative text-center lg:text-right"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -inset-10 rounded-full opacity-70 blur-3xl"
+        style={{ background: "radial-gradient(closest-side, rgba(245,165,36,.35), rgba(237,28,36,.12), transparent)" }}
+      />
+      {sparkles.map((sp, i) => (
+        <motion.span
+          key={i}
+          aria-hidden="true"
+          className="pointer-events-none absolute rounded-full"
+          style={{ top: sp.top, left: sp.left, width: sp.size, height: sp.size, background: sp.color }}
+          animate={disableAnimations ? undefined : { opacity: [0.2, 1, 0.2], scale: [0.6, 1.2, 0.6] }}
+          transition={disableAnimations ? undefined : { duration: 2.4, repeat: Infinity, delay: sp.delay }}
+        />
+      ))}
+
+      <div className="relative">
+        <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.2em] text-orange-500 backdrop-blur-sm">
+          <Sparkles className="h-3.5 w-3.5" />
+          Season&apos;s Greetings
+        </p>
+        <p className="mt-4 font-heading text-4xl font-extrabold leading-none sm:text-5xl lg:text-6xl">
+          Happy New Year
+        </p>
+        <p className="bg-gradient-to-r from-orange-500 via-[#f05a28] to-[#ed1c24] bg-clip-text font-heading text-[6.5rem] font-extrabold leading-[0.95] text-transparent drop-shadow-[0_8px_30px_rgba(240,90,40,.35)] sm:text-[9rem] lg:text-[11rem]">
+          2027
+        </p>
+        <p className="mx-auto mt-3 max-w-xs text-sm text-invert-muted sm:text-base lg:mr-0">
+          Thank you for your trust — wishing you a year of growth, success &amp; seamless connectivity.
+        </p>
+      </div>
+    </motion.div>
   );
 }
